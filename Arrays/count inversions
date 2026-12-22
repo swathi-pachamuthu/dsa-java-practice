@@ -1,0 +1,50 @@
+class Solution {
+    public long mergesort(int[] nums,int low,int high)
+    { long count=0L;
+        if(low>=high)
+        {
+            return count ;
+        }
+        int mid=low+(high-low)/2;
+        count+=mergesort(nums,low,mid);
+        count+=mergesort(nums,mid+1,high);
+        count+=merge(nums,low,mid,high);
+        return count;
+
+    }
+    public long merge(int[]nums,int low,int mid,int high )
+    {     long count=0L;
+        int[] temp = new int[high - low + 1];
+
+        int left = low;
+        int right = mid + 1;
+        int k = 0;
+
+        while (left <= mid && right <= high) {
+            if (nums[left] <= nums[right]) {
+                temp[k++] = nums[left++];
+            } else {
+                temp[k++] = nums[right++];
+                count+=(mid-left+1);
+            }
+        }
+
+        while (left <= mid) {
+            temp[k++] = nums[left++];
+        }
+
+        while (right <= high) {
+            temp[k++] = nums[right++];
+        }
+
+        for (int i = 0; i < temp.length; i++) {
+            nums[low + i] = temp[i];
+        }
+        return count;
+    }
+    public long numberOfInversions(int[] nums) {
+
+        int n=nums.length;
+        return mergesort(nums,0,n-1);
+    }
+}
